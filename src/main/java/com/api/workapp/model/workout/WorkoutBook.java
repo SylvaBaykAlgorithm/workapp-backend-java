@@ -1,15 +1,15 @@
 package com.api.workapp.model.workout;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+// import org.springframework.data.annotation.Id;
+// import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
 
-@Document(collection = "WorkoutBook")
+// @Document(collection = "WorkoutBook")
 public class WorkoutBook {
 
     private Integer timeframe;
-    @Id
+    // @Id
     private String workoutBookID;
     private String clientId;
     private String WorkoutCoachId;
