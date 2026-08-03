@@ -8,6 +8,9 @@ public class ExerciseSetModel {
     private String durationSeconds;
     private Boolean completed;
 
+    public ExerciseSetModel() {
+    }
+
     public String getSetNumber() {
         return setNumber;
     }
