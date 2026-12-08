@@ -1,62 +1,62 @@
-// package com.api.workapp.controller.userController;
+package com.api.workapp.controller.userController;
 
-// import com.api.workapp.model.user.ClientUser;
-// import com.api.workapp.service.userService.ClientUserService;
-// import org.springframework.beans.factory.annotation.Autowired;
-// import org.springframework.web.bind.annotation.*;
+import com.api.workapp.model.user.ClientUser;
+import com.api.workapp.service.userService.ClientUserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
-// import java.util.ArrayList;
+import java.util.ArrayList;
 
-// @RestController
-// @RequestMapping("/client")
-// public class ClientUserController {
+@RestController
+@RequestMapping("/client")
+public class ClientUserController {
 
-//     @Autowired
-//     private ClientUserService clientService;
+    @Autowired
+    private ClientUserService clientService;
 
-//     @PutMapping("/user")
-//     public String createClient(@RequestBody ClientUser client){
-//         return clientService.createClient(client);
+    @PutMapping("/user")
+    public String createClient(@RequestBody ClientUser client){
+        return clientService.createClient(client);
 
-//     }
-//     @GetMapping("/user/{cid}")
-//     public ClientUser getClient(@PathVariable String cid){
-//         return clientService.getClient(cid);
+    }
+    @GetMapping("/user/{cid}")
+    public ClientUser getClient(@PathVariable String uid){
+        return clientService.getClient(uid);
 
-//     }
+    }
 
-//     @GetMapping("/user/active/{cid}")
-//     public ClientUser getActiveClient(@PathVariable String cid){
-//        return clientService.getActiveClient(cid);
-//     }
+    @GetMapping("/user/active/{cid}")
+    public Boolean isClientActive(@PathVariable String uid){
+       return clientService.isClientActive(uid);
+    }
 
-//     @GetMapping("/clients")
-//     public ArrayList<ClientUser> getAllClients(){
-//         return clientService.getAllClients();
-//     }
+    @GetMapping("/clients")
+    public ArrayList<ClientUser> getAllClients(){
+        return clientService.getAllClients();
+    }
 
-//     @GetMapping("/active/clients")
-//     public ArrayList<ClientUser> getAllActiveClients(){
-//         return clientService.getAllActiveClients();
-//     }
+    @GetMapping("/active/clients")
+    public ArrayList<ClientUser> getAllActiveClients(){
+        return clientService.getAllActiveClients();
+    }
 
-//     @PostMapping("/update/{cid}")
-//     public String updateClientInfo(@RequestBody ClientUser newClient, @PathVariable String cid){
+    @PostMapping("/update/{cid}")
+    public String updateClientInfo(@RequestBody ClientUser newClient, @PathVariable String uid){
 
-//         boolean res = false;
-//                 clientService.updateClient(cid,newClient);
-//                 if(res){
-//                     return "Update successful";
-//                 }
-//                 return "Error";
-//     }
+        boolean res = false;
+                clientService.updateClient(uid,newClient);
+                if(res){
+                    return "Update successful";
+                }
+                return "Error";
+    }
 
-//     @DeleteMapping("/{cid}")
-//     public String deleteClient(@PathVariable String cid){
-//         boolean res = false;
-//         if (res){
-//             return "Delete Sucessful";
-//         }
-//         return "Error";
-//     }
-// }
+    @DeleteMapping("/{cid}")
+    public String deleteClient(@PathVariable String cid){
+        boolean res = false;
+        if (res){
+            return "Delete Sucessful";
+        }
+        return "Error";
+    }
+}
