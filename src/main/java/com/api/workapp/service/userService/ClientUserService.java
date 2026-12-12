@@ -58,9 +58,15 @@ return false;
 
     }
 
-    //TODO may need to change deleteClient to bool in order to verify whether changes were made or not
-    public void deleteClient(String uid){
-        clientRepo.deleteUser(uid);
+    public Boolean deleteClient(String uid){
+        try{
+                return clientRepo.deleteUser(uid);
+
+        }catch(Error e){
+            e.printStackTrace();
+        }
+                    return false;
+
     }
     public ArrayList<ClientUser> getAllClients(){
         return (ArrayList<ClientUser>) clientRepo.findAll();

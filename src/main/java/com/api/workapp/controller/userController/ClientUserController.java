@@ -19,7 +19,7 @@ public class ClientUserController {
         return clientService.createClient(client);
 
     }
-    @GetMapping("/user/{cid}")
+    @GetMapping("/user/{uid}")
     public ClientUser getClient(@PathVariable String uid){
         return clientService.getClient(uid);
 
@@ -40,7 +40,7 @@ public class ClientUserController {
         return clientService.getAllActiveClients();
     }
 
-    @PostMapping("/update/{cid}")
+    @PostMapping("/update/{uid}")
     public String updateClientInfo(@RequestBody ClientUser newClient, @PathVariable String uid){
 
         boolean res = false;

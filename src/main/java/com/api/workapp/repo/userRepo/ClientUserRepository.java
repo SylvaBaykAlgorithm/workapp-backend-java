@@ -68,7 +68,7 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
         }
     }
 
-    default void deleteUser(String uid){
+    default Boolean deleteUser(String uid){
         try{
             Optional<ClientUser> user =  findById(uid);
             if(user.isPresent()){
@@ -76,10 +76,12 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
                 updatedUser.setActive(false);
                 deleteById(uid);
                 save(updatedUser);
+                return true;
             }
         }catch(Error e){
             e.printStackTrace();
         }
+        return false;
     }
 
     default ArrayList<ClientUser> findActiveClients(){
@@ -145,10 +147,10 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
         if(StringUtils.hasLength(newData.getPhoneNumber())){
             currentUser.setPhoneNumber(newData.getPhoneNumber());
         }
-        if (StringUtils.hasLength(newData.getWeight().toString())){
+        if (newData.getWeight() != null){
             currentUser.setWeight(newData.getWeight());
         }
-        if (StringUtils.hasLength(newData.getHeight().toString())){
+        if (newData.getHeight() != null){
             currentUser.setHeight(newData.getHeight());
         }
     }
