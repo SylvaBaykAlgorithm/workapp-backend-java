@@ -1,77 +1,90 @@
-// package com.api.workapp.service.userService;
+package com.api.workapp.service.userService;
 
-// import com.api.workapp.model.user.ClientUser;
-// import com.api.workapp.repo.userRepo.ClientUserRepository;
-// import org.springframework.beans.factory.annotation.Autowired;
-// import org.springframework.stereotype.Service;
+import com.api.workapp.model.user.ClientUser;
+import com.api.workapp.repo.userRepo.ClientUserRepository;
+import org.springframework.stereotype.Service;
 
-// import java.util.ArrayList;
+import java.util.ArrayList;
 
-// @Service
-// public class ClientUserService {
+@Service
+public class ClientUserService {
 
-//     @Autowired
-//     public ClientUserRepository clientRepo;
+    private final ClientUserRepository clientRepo;
+
+    public ClientUserService(ClientUserRepository clientRepo) {
+        this.clientRepo = clientRepo;
+    }
 
 
-//     public String createClient(ClientUser client){
-//         clientRepo.createClient(client);
-//         return "Saved Successfully";
+    public String createClient(ClientUser client){
+        return clientRepo.createClient(client);
+    }
+    public ClientUser getClient(String uid){
+        ClientUser user = new ClientUser();
+        if(uid == null || uid.isEmpty()){
+            System.out.println("Client ID was not provided");
+            return user;
+        }
+        
+        try{
+            if (clientRepo.findById(uid).isPresent()){
+                user = clientRepo.findById(uid).get();
 
-//     }
-//     public ClientUser getClient(String cid){
-//         ClientUser user = new ClientUser();
-//         try{
-//             if (clientRepo.findById(cid).isPresent()){
-//                 user = clientRepo.findById(cid).get();
+            }else{
+                throw new Error();
+            }
 
-//             }else{
-//                 throw new Error();
-//             }
+        }catch(Error e){
+            e.fillInStackTrace();
 
-//         }catch(Error e){
-//             e.fillInStackTrace();
+        }
+        return user;
+    }
+    public Boolean isClientActive(String uid){
+        ClientUser client = new ClientUser();
+try{
+    if (uid == null || uid.isEmpty()) {
+        System.out.println("Client ID was not provided");
+        return false;
+    }
+    client = clientRepo.findById(uid).get();
 
-//         }
-//         return user;
-//     }
-//     public ClientUser getActiveClient(String CID){
-//         ClientUser client = new ClientUser();
-// try{
-//     ArrayList<ClientUser> activeClients = clientRepo.findActiveClients();
-//     for(ClientUser checkClient :activeClients){
-//         if(checkClient.getClientID().equals(CID)){
-//             client = checkClient;
-//         }
-//     }
-//     //TODO need to null check client
-// }catch (Error e){
-//     e.printStackTrace();
-// }
-// return client;
-//     }
+    if(client.isActive() == true){
+        return true;
+    }
+    }catch (Error e){
+    e.printStackTrace();
+}
+return false;
+    }
 
-//     //TODO need to add check to verify whether changes went through or not
-//     public void updateClient(String cid, ClientUser newClient){
-//         try{
-//             clientRepo.updateUser(newClient,cid);
+    //TODO need to add check to verify whether changes went through or not
+    public void updateClient(String uid, ClientUser newClient){
+        try{
+            clientRepo.updateUser(newClient,uid);
 
-//         }catch (Error e){
-//             e.printStackTrace();
-//         }
+        }catch (Error e){
+            e.printStackTrace();
+        }
 
-//     }
+    }
 
-//     //TODO may need to change deleteClient to bool in order to verify whether changes were made or not
-//     public void deleteClient(String cid){
-//         clientRepo.deleteUser(cid);
-//     }
-//     public ArrayList<ClientUser> getAllClients(){
-//         return (ArrayList<ClientUser>) clientRepo.findAll();
-//     }
+    public Boolean deleteClient(String uid){
+        try{
+                return clientRepo.deleteUser(uid);
 
-//     public ArrayList<ClientUser> getAllActiveClients(){
-//         return clientRepo.findActiveClients();
-//     }
+        }catch(Error e){
+            e.printStackTrace();
+        }
+                    return false;
 
-// }
+    }
+    public ArrayList<ClientUser> getAllClients(){
+        return (ArrayList<ClientUser>) clientRepo.findAll();
+    }
+
+    public ArrayList<ClientUser> getAllActiveClients(){
+        return clientRepo.findActiveClients();
+    }
+
+}

@@ -1,92 +1,72 @@
-// package com.api.workapp.model.user;
+package com.api.workapp.model.user;
 
-// import org.springframework.data.annotation.Id;
-// import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-// import java.util.ArrayList;
-// @Document(collection = "ClientUser")
-// public class ClientUser extends GeneralUser{
+@Document(collection = "ClientUser")
+public class ClientUser extends GeneralUser{
 
-//     @Id
-//     private String clientID;
-// //    @Field
-//     private Integer height;
-// //    @Field
-//     private Integer weight;
-// //    @Field
-//     private Integer targetWeight;
-// //    @Field
-//     private ArrayList<String> prevTargetWeights;
+    
+//    @Field
+    private Integer height;
+//    @Field
+    private Integer weight;
+//    @Field
+    private Integer targetWeight;
+//    @Field
+//  TODO need to track previous target weights with a primary key, maybe completion date
+    private String prevTargetWeights;
 
-//     private String WorkoutCoachID;
+    private String coachID;
 
-//     public ClientUser() {
-//         super();
-//     }
+    public ClientUser() {
+        super();
+    }
 
-//     public ClientUser(String clientID, Integer height, Integer weight, Integer targetWeight, ArrayList<String> prevTargetWeights) {
-//         super();
-//         this.clientID = clientID;
-//         this.height = height;
-//         this.weight = weight;
-//         this.targetWeight = targetWeight;
-//         this.prevTargetWeights = prevTargetWeights;
-//     }
+    public ClientUser(Integer height, Integer weight, Integer targetWeight, String prevTargetWeights) {
+        super();
+        this.height = height;
+        this.weight = weight;
+        this.targetWeight = targetWeight;
+        this.prevTargetWeights = prevTargetWeights;
+    }
 
-//     public ClientUser(String uid, String first, String last, String email, String title, boolean active, String clientID, Integer height, Integer weight, Integer targetWeight, ArrayList<String> prevTargetWeights) {
-//         super(uid, first, last, email, title, active);
-//         this.clientID = clientID;
-//         this.height = height;
-//         this.weight = weight;
-//         this.targetWeight = targetWeight;
-//         this.prevTargetWeights = prevTargetWeights;
-//     }
+    public Integer getHeight() {
+        return height;
+    }
 
-//     public String getClientID() {
-//         return clientID;
-//     }
+    public void setHeight(Integer height) {
+        this.height = height;
+    }
 
-//     public void setClientID(String clientID) {
-//         this.clientID = clientID;
-//     }
+    public Integer getWeight() {
+        return weight;
+    }
 
-//     public Integer getHeight() {
-//         return height;
-//     }
+    public void setWeight(Integer weight) {
+        this.weight = weight;
+    }
 
-//     public void setHeight(Integer height) {
-//         this.height = height;
-//     }
+    public Integer getTargetWeight() {
+        return targetWeight;
+    }
 
-//     public Integer getWeight() {
-//         return weight;
-//     }
+    public void setTargetWeight(Integer targetWeight) {
+        this.targetWeight = targetWeight;
+    }
 
-//     public void setWeight(Integer weight) {
-//         this.weight = weight;
-//     }
+    public String getPrevTargetWeights() {
+        return prevTargetWeights;
+    }
 
-//     public Integer getTargetWeight() {
-//         return targetWeight;
-//     }
+    public void setPrevTargetWeights(String prevTargetWeights) {
+        this.prevTargetWeights = prevTargetWeights;
+    }
 
-//     public void setTargetWeight(Integer targetWeight) {
-//         this.targetWeight = targetWeight;
-//     }
+    public String getCoachID() {
+        return coachID;
+    }
 
-//     public ArrayList<String> getPrevTargetWeights() {
-//         return prevTargetWeights;
-//     }
-
-//     public void setPrevTargetWeights(ArrayList<String> prevTargetWeights) {
-//         this.prevTargetWeights = prevTargetWeights;
-//     }
-
-//     public String getWorkoutCoachID() {
-//         return WorkoutCoachID;
-//     }
-
-//     public void setWorkoutCoachID(String workoutCoachID) {
-//         WorkoutCoachID = workoutCoachID;
-//     }
-// }
+    public void setCoachID(String coachID) {
+        this.coachID = coachID;
+    }
+}
