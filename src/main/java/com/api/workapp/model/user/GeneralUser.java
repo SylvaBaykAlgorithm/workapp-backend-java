@@ -23,8 +23,6 @@ public class GeneralUser {
 
     private String dateCreated;
 
-    private String dateUpdated;
-
     private String userName;
 
     protected GeneralUser() {
@@ -32,16 +30,6 @@ public class GeneralUser {
         this.dateCreated =new Date().toString();
     }
 
-
-
-    public GeneralUser(String uid, String first, String last, String email, String title, boolean active) {
-        this.uid = uid;
-        this.first = first;
-        this.last = last;
-        this.email = email;
-        this.title = title;
-        this.active = active;
-    }
 
     public String getUid() {
         return uid;

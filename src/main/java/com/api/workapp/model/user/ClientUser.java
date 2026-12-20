@@ -1,6 +1,5 @@
 package com.api.workapp.model.user;
 
-import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "ClientUser")

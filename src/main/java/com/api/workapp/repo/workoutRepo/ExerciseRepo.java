@@ -21,18 +21,19 @@ public interface ExerciseRepo extends MongoRepository<Exercise, String> {
         return null;
     }
 
-    default public Exercise UpdateExercise(Exercise exercise) {
+    default public Exercise UpdateExercise(Exercise exercise, String exerciseID) {
         try {
-            if (exercise.getExerciseID() != null && !exercise.getExerciseID().isBlank()) {
-                if (findById(exercise.getExerciseID()).isPresent()) {
-                Exercise existingExercise = findById(exercise.getExerciseID()).get();
-                Exercise newExercise = FilterExercise(existingExercise, exercise);
-                if (newExercise == null) {
-                    throw new RuntimeException("Exercise not found for update");
-                }
-                return save(newExercise);
+            if (exerciseID != null && !exerciseID.isBlank()) {;
+                    Exercise existingExercise = findById(exerciseID).get();
+                    if (existingExercise != null) {
+                        Exercise newExercise = FilterExercise(existingExercise, exercise);
+                        if (newExercise == null) {
+                            throw new RuntimeException("Exercise not found for update");
+                        }
+                        return save(newExercise);
+                    }
+                
             }
-        }
         } catch (Exception e) {
             throw new RuntimeException("Error updating exercise", e);
         }

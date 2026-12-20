@@ -2,7 +2,6 @@ package com.api.workapp.controller.userController;
 
 import com.api.workapp.model.user.ClientUser;
 import com.api.workapp.service.userService.ClientUserService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -11,8 +10,11 @@ import java.util.ArrayList;
 @RequestMapping("/client")
 public class ClientUserController {
 
-    @Autowired
-    private ClientUserService clientService;
+    private final ClientUserService clientService;
+
+    public ClientUserController(ClientUserService clientService) {
+        this.clientService = clientService;
+    }
 
     @PutMapping("/user")
     public String createClient(@RequestBody ClientUser client){

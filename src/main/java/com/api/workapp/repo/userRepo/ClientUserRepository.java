@@ -3,15 +3,13 @@ package com.api.workapp.repo.userRepo;
 
 import com.api.workapp.model.user.ClientUser;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.stereotype.Repository;
 import org.springframework.util.StringUtils;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.UUID;
 
-@Repository
 public interface ClientUserRepository extends MongoRepository<ClientUser, String> {
 
     default String createClient(ClientUser client) {
@@ -34,6 +32,7 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
             }
 
             user.setUid(UUID.randomUUID().toString().replace("-", "").substring(0, 12));
+            user.setDateCreated(LocalDate.now().toString());
             save(user);
             return "User created successfully";
         }catch (Error e){
@@ -45,24 +44,27 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
 
     //may need to set height/weight and other vars
     default String updateUser(ClientUser newData, String uid){
+        if(newData == null || uid == null){
+            return "No Data in payload";
+        }
+        if(!StringUtils.hasText(uid)){
+            return "No UID provided";
+        }
 
         try{
-            if(newData != null){
             Optional<ClientUser> oldUser = findById(uid);
-            if(oldUser.isPresent()) {
-                ClientUser newUser = oldUser.get();
-                filterData(newUser,newData);
-                deleteById(uid);
-                save(newUser);
-                return "Data updated successfully";
-
-            }else{
+            if(oldUser.isEmpty()){
                 return "No data found with that UID";
             }
-            }else{
-                return "No Data in payload";
+
+            ClientUser existingUser = oldUser.get();
+            filterData(existingUser, newData);
+            if(existingUser == null){
+                return "Error updating user";
             }
-        }catch(Error e){
+            save(existingUser);
+            return "Data updated successfully";
+        }catch(Exception e){
             e.printStackTrace();
             return "Error";
         }
@@ -70,6 +72,9 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
 
     default Boolean deleteUser(String uid){
         try{
+            if(uid == null || !StringUtils.hasText(uid)){
+                return false;
+            }
             Optional<ClientUser> user =  findById(uid);
             if(user.isPresent()){
                 ClientUser updatedUser = user.get();
@@ -96,6 +101,10 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
     }
 
     default Boolean isClientActive(String cid){
+        if (cid == null || !StringUtils.hasText(cid)) {
+            System.out.println("Client ID was not provided");
+            return false;
+        }
         Optional<ClientUser> user = findById(cid);
         if(user.isEmpty()){
             System.out.println("Client does not exist");

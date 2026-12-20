@@ -2,7 +2,6 @@ package com.api.workapp.service.userService;
 
 import com.api.workapp.model.user.ClientUser;
 import com.api.workapp.repo.userRepo.ClientUserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -10,8 +9,11 @@ import java.util.ArrayList;
 @Service
 public class ClientUserService {
 
-    @Autowired
-    public ClientUserRepository clientRepo;
+    private final ClientUserRepository clientRepo;
+
+    public ClientUserService(ClientUserRepository clientRepo) {
+        this.clientRepo = clientRepo;
+    }
 
 
     public String createClient(ClientUser client){
@@ -19,6 +21,11 @@ public class ClientUserService {
     }
     public ClientUser getClient(String uid){
         ClientUser user = new ClientUser();
+        if(uid == null || uid.isEmpty()){
+            System.out.println("Client ID was not provided");
+            return user;
+        }
+        
         try{
             if (clientRepo.findById(uid).isPresent()){
                 user = clientRepo.findById(uid).get();
@@ -36,6 +43,10 @@ public class ClientUserService {
     public Boolean isClientActive(String uid){
         ClientUser client = new ClientUser();
 try{
+    if (uid == null || uid.isEmpty()) {
+        System.out.println("Client ID was not provided");
+        return false;
+    }
     client = clientRepo.findById(uid).get();
 
     if(client.isActive() == true){
