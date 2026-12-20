@@ -33,7 +33,7 @@ public interface ClientUserRepository extends MongoRepository<ClientUser, String
                 user.setLast(client.getEmail());
             }
 
-            user.setUid(UUID.randomUUID().toString());
+            user.setUid(UUID.randomUUID().toString().replace("-", "").substring(0, 12));
             save(user);
             return "User created successfully";
         }catch (Error e){

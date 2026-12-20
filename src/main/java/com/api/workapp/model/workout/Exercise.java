@@ -17,7 +17,8 @@ public class Exercise {
         LEGS,
         ARMS,
         SHOULDERS,
-        CORE
+        CORE,
+        FULLBODY
     }
 
     public enum EquipmentType {
@@ -26,6 +27,9 @@ public class Exercise {
         BODYWEIGHT,
         MACHINE,
         CABLE,
+        KETTLEBELL,
+        RESISTANCEBAND,
+        OTHER
     }
 
     @Id
@@ -38,6 +42,8 @@ public class Exercise {
     private EquipmentType equipmentType;
     @Field
     private String exerciseDateCreated;
+    @Field
+    private boolean isExerciseActive;
 
     public Exercise() {}
 
@@ -79,5 +85,13 @@ public class Exercise {
 
     public void setEquipmentType(EquipmentType equipmentType) {
         this.equipmentType = equipmentType;
+    }
+
+    public boolean isExerciseActive() {
+        return isExerciseActive;
+    }
+
+    public void setExerciseActive(boolean isExerciseActive) {
+        this.isExerciseActive = isExerciseActive;
     }
 }
