@@ -43,7 +43,7 @@ public class ExerciseService {
     public List<Exercise> getAllExercises() {
         return exerciseRepo.findAll();
     }
-    
+
     public void deleteExercise(String exerciseID) {
         try {
             Optional<Exercise> exercise = exerciseRepo.findById(exerciseID);
@@ -56,5 +56,14 @@ public class ExerciseService {
             throw new RuntimeException("Error deleting exercise with ID: " + exerciseID, e);
         }
     }
+
+    public Exercise updateExercise(Exercise updatedExercise) {
+        try {
+            return exerciseRepo.UpdateExercise(updatedExercise,updatedExercise.getExerciseID());
+        } catch (Exception e) {
+            throw new RuntimeException("Error updating exercise with ID: " + updatedExercise.getExerciseID(), e);
+        }
+    }   
+
 }
 
