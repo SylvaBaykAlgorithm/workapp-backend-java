@@ -48,7 +48,7 @@ public class ExerciseService {
         try {
             Optional<Exercise> exercise = exerciseRepo.findById(exerciseID);
             if(exercise.isPresent()) {
-                exerciseRepo.delete(exercise.get());
+                exerciseRepo.DeleteExercise(exerciseID);
             } else {
                 throw new RuntimeException("Exercise not found with ID: " + exerciseID);
             }
